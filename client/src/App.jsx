@@ -1,30 +1,42 @@
-import { useState } from "react";
-import { POSTS } from "./data";
+import { useEffect, useState } from "react";
+import { BUILDINGS } from "./data";
 import Card from "./components/Card";
 import Filters from "./components/Filters";
 import Form from "./components/Form";
 
+const API = "http://localhost:3001/api";
+
 function App() {
-  const [tab, setTab] = useState("list"); // list | create | my
-  const [posts, setPosts] = useState(POSTS);
+  const [tab, setTab] = useState("list");
+  const [posts, setPosts] = useState([]);
   const [filter, setFilter] = useState({ q: "", type: "" });
 
-  // Логика фильтрации (поиск + тип)
-  const visiblePosts = posts.filter(p => 
+  // При загрузке страницы забираем объявления с сервера
+  useEffect(() => {
+    fetch(API + "/posts")
+      .then((r) => r.json())
+      .then(setPosts);
+  }, []);
+
+  const visiblePosts = posts.filter((p) =>
     (filter.type === "" || p.type === filter.type) &&
     (p.title.toLowerCase().includes(filter.q.toLowerCase()) || p.desc.toLowerCase().includes(filter.q.toLowerCase()))
   );
 
-  // Логика добавления (имитация автора "Я")
-  const addPost = (data) => {
-    const newPost = { ...data, id: Date.now(), date: new Date().toLocaleDateString(), status: "active", author: "me" };
-    setPosts([newPost, ...posts]);
-    setTab("my"); // перекидываем в личный кабинет
-  };
+  // Новое объявление отправляем на сервер, ответ добавляем в состояние
+  async function addPost(data) {
+    const res = await fetch(API + "/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const post = await res.json();
+    setPosts([post, ...posts]);
+    setTab("my");
+  }
 
   return (
     <div style={{ fontFamily: "sans-serif", background: "#F5F7FA", minHeight: "100vh" }}>
-      {/* Шапка */}
       <header style={{ background: "#fff", padding: "15px 0", borderBottom: "1px solid #ddd" }}>
         <div style={{ maxWidth: "800px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <strong style={{ fontSize: "20px", color: "#2563EB" }}>L&F Sfedu</strong>
@@ -36,20 +48,16 @@ function App() {
         </div>
       </header>
 
-      {/* Контент */}
       <main style={{ maxWidth: "800px", margin: "20px auto", padding: "0 15px" }}>
-        
-        {/* ЭКРАН 1: СПИСОК */}
         {tab === "list" && (
           <>
             <h1>Поиск вещей</h1>
             <Filters filter={filter} setFilter={setFilter} />
-            {visiblePosts.map(p => <Card key={p.id} post={p} />)}
+            {visiblePosts.map((p) => <Card key={p.id} post={p} />)}
             {visiblePosts.length === 0 && <p>Ничего не найдено</p>}
           </>
         )}
 
-        {/* ЭКРАН 2: ФОРМА */}
         {tab === "create" && (
           <>
             <h1>Добавить объявление</h1>
@@ -57,22 +65,18 @@ function App() {
           </>
         )}
 
-        {/* ЭКРАН 3: МОИ ОБЪЯВЛЕНИЯ */}
         {tab === "my" && (
           <>
             <h1>Личный кабинет</h1>
-            <p style={{color: "#666"}}>Здесь ваши объявления (author: "me")</p>
-            {posts.filter(p => p.author === "me").map(p => <Card key={p.id} post={p} />)}
-            {posts.filter(p => p.author === "me").length === 0 && <p>Вы пока ничего не создали.</p>}
+            {posts.filter((p) => p.author === "Я").map((p) => <Card key={p.id} post={p} />)}
+            {posts.filter((p) => p.author === "Я").length === 0 && <p>Вы пока ничего не создали.</p>}
           </>
         )}
-
       </main>
     </div>
   );
 }
 
-// Вспомогательный стиль для кнопок меню
 const btnStyle = (active) => ({
   background: active ? "#2563EB" : "transparent",
   color: active ? "#fff" : "#333",
