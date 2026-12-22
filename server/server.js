@@ -1,29 +1,50 @@
 const express = require("express");
 const cors = require("cors");
+const { Pool } = require("pg");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Данные пока живут в памяти сервера (в работе 8 переедут в базу данных)
-let posts = [
-  { id: 1, type: "found", title: "Чёрные наушники Sony", building: "Корпус А", desc: "Найдены в ауд. 214, лежат на вахте.", date: "01.12.2026", status: "active", author: "Иванов И." },
-  { id: 2, type: "lost", title: "Студенческий билет", building: "Корпус Б", desc: "Потерян между 101 и столовой.", date: "30.11.2026", status: "active", author: "Петров П." },
-  { id: 3, type: "found", title: "Ключи с синим брелоком", building: "Корпус В", desc: "Переданы на вахту корпуса.", date: "29.11.2026", status: "active", author: "Сидоров С." },
-  { id: 4, type: "lost", title: "Белая бутылка", building: "Корпус Г", desc: "Забыта в спортзале.", date: "28.11.2026", status: "closed", author: "Я" },
-];
-let nextId = 5;
-
-// Маршрут 1: отдать все объявления
-app.get("/api/posts", (req, res) => {
-  res.json(posts);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL || "postgres://postgres:postgres123@localhost:5432/lostfound"
 });
 
-// Маршрут 2: принять новое объявление
-app.post("/api/posts", (req, res) => {
-  const post = { ...req.body, id: nextId++, date: new Date().toLocaleDateString("ru-RU"), status: "active", author: "Я" };
-  posts = [post, ...posts];
-  res.json(post);
+const SQL_POSTS = 'SELECT id, type, title, building, description AS "desc", date, status, author FROM posts ORDER BY id DESC';
+
+// Отдать все объявления (из базы)
+app.get("/api/posts", async (req, res) => {
+  const r = await pool.query(SQL_POSTS);
+  res.json(r.rows);
+});
+
+// Принять новое объявление (в базу)
+app.post("/api/posts", async (req, res) => {
+  const { type, title, building, desc, author } = req.body;
+  const r = await pool.query(
+    'INSERT INTO posts (type, title, building, description, date, status, author) VALUES ($1,$2,$3,$4,$5,\'active\',$6) RETURNING id, type, title, building, description AS "desc", date, status, author',
+    [type, title, building, desc, new Date().toLocaleDateString("ru-RU"), author || "гость"]
+  );
+  res.json(r.rows[0]);
+});
+
+// Вход по email: отдаёт пользователя с его ролью
+app.get("/api/login", async (req, res) => {
+  const r = await pool.query("SELECT id, name, email, role FROM users WHERE email = $1", [req.query.email]);
+  if (r.rows.length === 0) return res.status(404).json({ error: "Пользователь не найден" });
+  res.json(r.rows[0]);
+});
+
+// Список пользователей (для админ-панели)
+app.get("/api/users", async (req, res) => {
+  const r = await pool.query("SELECT id, name, email, role FROM users");
+  res.json(r.rows);
+});
+
+// Удаление объявления (для админ-панели)
+app.delete("/api/posts/:id", async (req, res) => {
+  await pool.query("DELETE FROM posts WHERE id = $1", [req.params.id]);
+  res.json({ ok: true });
 });
 
 app.listen(3001, () => console.log("API запущен на http://localhost:3001"));
