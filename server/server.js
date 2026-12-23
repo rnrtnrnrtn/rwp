@@ -50,7 +50,7 @@ app.delete("/api/posts/:id", async (req, res) => {
 });
 
 if (require.main === module) {
-  app.listen(3001, () => console.log("API запущен на http://localhost:3001"));
+  app.listen(process.env.PORT || 3001, "0.0.0.0", () =>
+    console.log("API запущен на порту", process.env.PORT || 3001));
 }
-
 module.exports = app;
