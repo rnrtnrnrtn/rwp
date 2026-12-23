@@ -47,4 +47,8 @@ app.delete("/api/posts/:id", async (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(3001, () => console.log("API запущен на http://localhost:3001"));
+if (require.main === module) {
+  app.listen(3001, () => console.log("API запущен на http://localhost:3001"));
+}
+
+module.exports = app;
