@@ -5,6 +5,8 @@ const { Pool } = require("pg");
 const app = express();
 app.use(cors());
 app.use(express.json());
+const compression = require("compression");
+app.use(compression());
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL || "postgres://postgres:postgres123@localhost:5432/lostfound"
@@ -48,7 +50,7 @@ app.delete("/api/posts/:id", async (req, res) => {
 });
 
 if (require.main === module) {
-  app.listen(3001, () => console.log("API запущен на http://localhost:3001"));
+  app.listen(process.env.PORT || 3001, "0.0.0.0", () =>
+    console.log("API запущен на порту", process.env.PORT || 3001));
 }
-
 module.exports = app;
