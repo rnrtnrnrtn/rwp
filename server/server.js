@@ -5,6 +5,8 @@ const { Pool } = require("pg");
 const app = express();
 app.use(cors());
 app.use(express.json());
+const compression = require("compression");
+app.use(compression());
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL || "postgres://postgres:postgres123@localhost:5432/lostfound"
