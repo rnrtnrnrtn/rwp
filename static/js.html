@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&F Sfedu — JS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>L&F Sfedu</h1></header>
+<main>
+  <h2>Объявления (JS)</h2>
+  <p><input id="q" placeholder="Поиск вещей…">
+    <select id="fType"><option value="">Все типы</option><option value="found">Найдено</option><option value="lost">Потеряно</option></select></p>
+  <div id="list"></div>
+  <h2>Новое объявление</h2>
+  <form id="f">
+    <p><label for="type">Тип:</label><select id="type"><option value="found">Найдено</option><option value="lost">Потеряно</option></select></p>
+    <p><label for="title">Название:</label><input id="title"></p>
+    <p><label for="desc">Описание:</label><textarea id="desc"></textarea></p>
+    <button type="submit">Опубликовать</button>
+  </form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
