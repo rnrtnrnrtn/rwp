@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&F Sfedu — Bootstrap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#2563EB">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">L&F Sfedu</a>
+    <div class="navbar-nav"><a class="nav-link active" href="#">Объявления</a><a class="nav-link" href="#">Создать</a></div>
+  </div>
+</nav>
+<main class="container py-4">
+  <h2 class="mb-3">Объявления</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+      <span class="badge bg-success">Найдено</span><h5 class="card-title mt-2">Чёрные наушники Sony</h5>
+      <p class="card-text text-muted small">Корпус А · 01.12.2026</p><p class="card-text">Найдены в ауд. 214.</p>
+    </div></div></div>
+    <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+      <span class="badge bg-warning text-dark">Потеряно</span><h5 class="card-title mt-2">Студенческий билет</h5>
+      <p class="card-text text-muted small">Корпус Б · 30.11.2026</p><p class="card-text">Потерян между 101 и столовой.</p>
+    </div></div></div>
+    <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body">
+      <span class="badge bg-success">Найдено</span><h5 class="card-title mt-2">Ключи с синим брелоком</h5>
+      <p class="card-text text-muted small">Корпус В · 29.11.2026</p><p class="card-text">Переданы на вахту.</p>
+    </div></div></div>
+  </div>
+  <h2 class="mt-4 mb-3">Новое объявление</h2>
+  <form class="card p-3 shadow-sm">
+    <div class="mb-3"><label class="form-label">Название</label><input class="form-control"></div>
+    <div class="mb-3"><label class="form-label">Описание</label><textarea class="form-control"></textarea></div>
+    <button class="btn btn-primary">Опубликовать</button>
+  </form>
+</main>
+</body>
+</html>
