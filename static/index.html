@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&F Sfedu — объявления</title>
+</head>
+<body>
+<header>
+  <h1>L&F Sfedu</h1>
+  <nav><ul>
+    <li><a href="#list">Объявления</a></li>
+    <li><a href="#desks">Вахты</a></li>
+    <li><a href="#create">Создать</a></li>
+  </ul></nav>
+</header>
+<main>
+  <section id="list">
+    <h2>Объявления о потерях и находках</h2>
+    <article>
+      <h3>Чёрные наушники Sony</h3>
+      <p><span class="badge found">Найдено</span> <span class="status">Активно</span></p>
+      <p>Корпус А · <time datetime="2026-12-01">01.12.2026</time></p>
+      <p>Найдены в ауд. 214, лежат на вахте.</p>
+    </article>
+    <article>
+      <h3>Студенческий билет</h3>
+      <p><span class="badge lost">Потеряно</span> <span class="status">Активно</span></p>
+      <p>Корпус Б · <time datetime="2026-11-30">30.11.2026</time></p>
+      <p>Потерян между 101 и столовой.</p>
+    </article>
+    <article>
+      <h3>Ключи с синим брелоком</h3>
+      <p><span class="badge found">Найдено</span> <span class="status">Активно</span></p>
+      <p>Корпус В · <time datetime="2026-11-29">29.11.2026</time></p>
+      <p>Переданы на вахту корпуса.</p>
+    </article>
+  </section>
+  <section id="desks">
+    <h2>Вахты корпусов</h2>
+    <table>
+      <caption>Где забрать найденную вещь</caption>
+      <thead><tr><th scope="col">Корпус</th><th scope="col">Кабинет</th><th scope="col">Часы</th></tr></thead>
+      <tbody>
+        <tr><td>А</td><td>101</td><td>8:00–18:00</td></tr>
+        <tr><td>Б</td><td>105</td><td>8:00–18:00</td></tr>
+        <tr><td>В</td><td>110</td><td>9:00–17:00</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="create">
+    <h2>Новое объявление</h2>
+    <form action="#" method="post">
+      <p><label for="type">Тип:</label>
+        <select id="type" name="type"><option value="found">Найдено</option><option value="lost">Потеряно</option></select></p>
+      <p><label for="title">Название:</label><input id="title" name="title" required></p>
+      <p><label for="building">Корпус:</label>
+        <select id="building" name="building"><option>Корпус А</option><option>Корпус Б</option><option>Корпус В</option></select></p>
+      <p><label for="desc">Описание:</label><textarea id="desc" name="desc" required></textarea></p>
+      <button type="submit">Опубликовать</button>
+    </form>
+  </section>
+</main>
+<footer><p>© 2026 ЮФУ, сервис L&F Sfedu</p></footer>
+</body>
+</html>
